@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Global Styles
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #050414;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Better Text Selection */
+::selection {
+  background-color: rgba(130, 69, 236, 0.8);
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8245ec;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
+
+/* =========================
+   Custom Utilities
+========================= */
+
+@layer utilities {
+  /* Skills Section Shape */
+  .clip-path-custom {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 98%,
+      75% 95%,
+      0 100%
+    );
+  }
+
+  /* Experience Section Shape */
+  .clip-path-custom-2 {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 98%,
+      25% 95%,
+      0 100%
+    );
+  }
+
+  /* Education Section Shape */
+  .clip-path-custom-3 {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 98%,
+      75% 96%,
+      0 100%
+    );
+  }
+
+  /* Shared Section Background */
+  .bg-skills-gradient {
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(130, 69, 236, 0.12),
+        transparent 55%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(13, 8, 31, 0.95),
+        rgba(5, 4, 20, 0.98)
+      );
+  }
+
+  /* Blob Animation */
+  .animate-blob {
+    animation: blob 8s ease-in-out infinite;
+  }
+}
+
+/* =========================
+   Blob Animation
+========================= */
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  33% {
+    transform: scale(1.08) translate(20px, -15px);
+  }
+
+  66% {
+    transform: scale(0.95) translate(-15px, 15px);
+  }
+}
+
+/* =========================
+   Responsive Improvements
+========================= */
+
+@media (max-width: 640px) {
+  .clip-path-custom,
+  .clip-path-custom-2,
+  .clip-path-custom-3 {
+    clip-path: none;
+  }
+}
+
+/* =========================
+   Reduced Motion Support
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-blob {
+    animation: none;
+  }
+}
